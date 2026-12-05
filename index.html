@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#180d36"><title>BD Diamond Top Up</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#f4f5fb;--ink:#17152b;--purple:#25134d;--orange:#ff7417;--muted:#74748a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:var(--purple);color:white;padding:15px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:3}
+.brand{font-weight:900;letter-spacing:.3px}.brand small{display:block;font-size:10px;letter-spacing:2px;color:#d4c9ef}
+main{max-width:760px;margin:auto;padding:14px 14px 90px}.hero{padding:22px;border-radius:20px;color:white;background:linear-gradient(130deg,#25134d,#7436a8 65%,#ff7417);margin:4px 0 18px}
+.hero h1{font-size:25px;margin:8px 0}.hero p{margin:0;color:#f2eafa;font-size:13px}
+h2{font-size:18px;margin:20px 0 10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:white;border:1px solid #e6e5ee;border-radius:15px;padding:13px;box-shadow:0 3px 12px #24134d0a}
+.pack{display:flex;align-items:center;gap:10px;text-align:left;width:100%;cursor:pointer}.gem{font-size:28px;background:#f0eaff;border-radius:12px;padding:9px}
+button{font:inherit;border:0;cursor:pointer}.primary{background:var(--orange);color:white;border-radius:11px;padding:12px 15px;font-weight:750}.secondary{background:#eee9f8;color:#321c5e;border-radius:10px;padding:10px}
+.muted{color:var(--muted);font-size:12px}.price{font-weight:800;color:#e65d08}.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:700}.field input,.field select{width:100%;padding:12px;border:1px solid #dad9e4;border-radius:10px;background:white;font:inherit;margin-top:5px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e6e5ee;display:flex;justify-content:space-around;padding:7px 2px calc(7px + env(safe-area-inset-bottom));z-index:4}
+nav button{background:transparent;color:#777;font-size:11px;min-width:18%;padding:5px}nav button.active{color:#e9630b;font-weight:800}nav span{display:block;font-size:20px}
+.page{display:none}.page.active{display:block}.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:#fff0e5;color:#b84a00;font-size:11px}
+.notice{padding:11px;border-radius:10px;background:#fff5e8;color:#7d430d;font-size:12px;line-height:1.5}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.listitem{padding:12px 0;border-bottom:1px solid #eee}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div class="brand">💎 BD DIAMOND <small>TOP UP CENTER</small></div><span class="pill">বাংলাদেশ</span></header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><span class="pill">FAST • EASY • SECURE</span><h1>Free Fire Diamond Top Up</h1><p>আপনার Player UID দিয়ে প্যাকেজ বেছে নিন।</p></div>
+ <div class="row"><h2>Diamond Packages</h2><span class="muted">মূল্য Admin সেট করবে</span></div>
+ <div class="grid" id="packages"></div>
+ <h2>কীভাবে অর্ডার করবেন?</h2><div class="card muted">১. প্যাকেজ নির্বাচন করুন → ২. Player UID দিন → ৩. bKash Checkout সম্পন্ন করুন → ৪. অর্ডারের অবস্থা দেখুন।</div>
+</section>
+<section id="buy" class="page">
+ <button class="secondary" data-go="home">← ফিরে যান</button><h2>ডায়মন্ড অর্ডার</h2>
+ <div class="card"><div id="chosen" style="font-weight:800">প্যাকেজ</div><div class="muted" id="chosenPrice"></div>
+ <div class="field"><label>Free Fire Player UID</label><input id="uid" inputmode="numeric" placeholder="Player UID"></div>
+ <div class="field"><label>Server</label><select id="server"><option>Bangladesh</option><option>অন্যান্য (Admin নিশ্চিত করবে)</option></select></div>
+ <div class="field"><label>যোগাযোগের মোবাইল</label><input id="buyerPhone" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+ <button class="primary" id="payBtn" style="width:100%">bKash দিয়ে পেমেন্ট করুন</button>
+ </div><p class="notice">ডেমো সংস্করণ: bKash Live API সংযুক্ত নয়। এই বোতাম কোনো টাকা নেবে না। লাইভ পেমেন্ট চালুর আগে অনুমোদিত Merchant API ও সার্ভার সংযোগ আবশ্যক।</p>
+</section>
+<section id="orders" class="page"><h2>আমার অর্ডার</h2><div id="orderList" class="card muted">এখনো কোনো অর্ডার নেই।</div></section>
+<section id="wallet" class="page"><h2>Wallet</h2><div class="card"><div class="muted">Wallet Balance</div><div style="font-size:30px;font-weight:900">৳ <span id="balance">0.00</span></div><p class="muted">Wallet ক্রেডিট কেবল যাচাইকৃত পেমেন্টের পর সার্ভার থেকে হবে।</p></div></section>
+<section id="profile" class="page"><h2>আমার প্রোফাইল</h2><div class="card"><div style="font-size:40px">👤</div><b>Guest Customer</b><p class="muted">বাস্তব অ্যাকাউন্টের জন্য নিরাপদ OTP লগইন সার্ভার যুক্ত করতে হবে।</p></div><h2>সাপোর্ট</h2><div class="card muted">এখানে ব্যবসার যাচাইকৃত সাপোর্ট নম্বর ও নীতিমালা যোগ করতে হবে।</div></section>
+<section id="admin" class="page"><h2>Admin Panel Preview</h2><div class="notice">এটি কেবল UI প্রিভিউ। নিরাপদ Admin Login, ডেটাবেস ও সার্ভার ছাড়া কোনো Admin action বাস্তবে কার্যকর নয়। কোনো ডিফল্ট পাসওয়ার্ড সেট করা নেই।</div>
+ <div class="card" style="margin-top:12px"><b>Admin account</b><p class="muted">নির্ধারিত Admin মোবাইল: 01344485150</p><p class="muted">পাসওয়ার্ড সার্ভারে নিরাপদভাবে তৈরি করতে হবে।</p></div>
+ <h2>ড্যাশবোর্ড</h2><div class="grid"><div class="card"><div class="muted">Orders</div><b>0</b></div><div class="card"><div class="muted">Pending payments</div><b>0</b></div><div class="card"><div class="muted">Sales</div><b>৳0</b></div></div>
+ <h2>প্যাকেজ মূল্য (ডেমো)</h2><div class="card" id="adminPrices"></div>
+</section>
+</main>
+<nav>
+<button class="active" data-go="home"><span>⌂</span>হোম</button><button data-go="orders"><span>▣</span>অর্ডার</button><button data-go="wallet"><span>৳</span>Wallet</button><button data-go="profile"><span>♙</span>প্রোফাইল</button><button data-go="admin"><span>⚙</span>Admin</button>
+</nav>
+<script>
+const initial=[["25 Diamonds",null],["50 Diamonds",null],["115 Diamonds",null],["240 Diamonds",null],["355 Diamonds",null],["610 Diamonds",null],["1240 Diamonds",null],["2530 Diamonds",null],["5060 Diamonds",null]];
+let products=initial.map(x=>({name:x[0],price:x[1]})),selected=null,orders=[];
+const $=id=>document.getElementById(id);
+function render(){ $('packages').innerHTML=products.map((p,i)=>`<button class="card pack" data-pack="${i}"><span class="gem">💎</span><span><b>${p.name}</b><small class="muted" style="display:block">${p.price===null?'মূল্য শীঘ্রই':`৳ ${p.price}`}</small></span></button>`).join('');$('adminPrices').innerHTML=products.map(p=>`<div class="listitem row"><span>${p.name}</span><b>${p.price===null?'নির্ধারিত নয়':'৳ '+p.price}</b></div>`).join('');}
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.go===id));}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-go]');if(b)go(b.dataset.go);let p=e.target.closest('[data-pack]');if(p){selected=products[+p.dataset.pack];$('chosen').textContent=selected.name;$('chosenPrice').textContent=selected.price===null?'মূল্য এখনো নির্ধারিত নয়':'মূল্য: ৳ '+selected.price;go('buy')}});
+$('payBtn').onclick=()=>alert('এটি ডেমো। bKash API ও backend সংযুক্ত না হওয়া পর্যন্ত পেমেন্ট নেওয়া হবে না।');
+render();
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
