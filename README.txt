@@ -1,22 +1,17 @@
-BD Diamond Top Up — Starter App
+DEVIL GAME — Installable Web App Starter
 
-এই ZIP-এ একটি responsive installable web-app/PWA UI starter আছে।
-চালাতে:
-1) ZIP extract করুন।
-2) index.html ব্রাউজারে খুলুন অথবা static hosting-এ deploy করুন।
-3) Android-এ HTTPS hosting থেকে Chrome menu > Install app / Add to Home Screen ব্যবহার করুন।
+ব্র্যান্ড/অ্যাপের নাম: DEVIL GAME
+
+চালু ও ইনস্টল:
+1) এই ফোল্ডারের সব ফাইল HTTPS-সমর্থিত ওয়েব হোস্টিংয়ে আপলোড করুন।
+2) ওয়েবসাইটটি Android Chrome-এ খুলুন।
+3) Chrome menu থেকে “Install app” বা “Add to Home screen” চাপুন।
+
+ডোমেইন:
+- সম্ভাব্য নাম: devilgame.com.bd অথবা devilgamebd.com
+- এগুলো শুধু প্রস্তাবিত নাম; খালি/উপলভ্য বা আপনার নামে নিবন্ধিত—এমন নিশ্চয়তা নেই।
+- ডোমেইন আলাদাভাবে অনুমোদিত রেজিস্ট্রার থেকে কিনে DNS-এ হোস্টিংয়ের সঙ্গে যুক্ত করতে হবে।
 
 গুরুত্বপূর্ণ সীমাবদ্ধতা:
-- এটি frontend starter/demo; production-ready commerce system নয়।
-- bKash payment চালু নেই। bKash Merchant API approval, backend server, credentials, callback verification এবং production testing প্রয়োজন।
-- Admin screen preview-only; কোনো আসল authentication বা database নেই।
-- Customer login, wallet credit, order fulfilment, admin approval, audit logs এবং diamond delivery API এখনো backend-এ implement করতে হবে।
-- কোনো API secret, merchant password, OTP বা bKash PIN frontend-এ রাখবেন না।
-- আগে চ্যাটে প্রকাশিত admin password আর ব্যবহার করবেন না; নতুন শক্তিশালী password ব্যবহার করুন।
-
-Production backend-এ বাধ্যতামূলক:
-* server-side admin authentication + password hashing + MFA
-* bKash create/execute/verify flow; server-side payment status verification
-* idempotency, webhook/callback validation, transaction logs
-* database-backed orders/wallet ledger; client-side balance কখনো বিশ্বাস করবেন না
-* authorized Free Fire diamond supplier integration
+এটি এখনো UI/PWA starter/demo। এতে বাস্তব লগইন, ডাটাবেস, অর্ডার প্রসেসিং, bKash live payment, ওয়ালেট ক্রেডিট বা Free Fire diamond delivery সংযুক্ত নেই।
+bKash Merchant API credentials/approval, নিরাপদ backend এবং অনুমোদিত diamond supplier integration ছাড়া লাইভ লেনদেন চালু করা যাবে না।
